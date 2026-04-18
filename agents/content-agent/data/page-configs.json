@@ -1,0 +1,142 @@
+[
+  {
+    "id": "varmepumpe-pris-oslo",
+    "mode": 1,
+    "service": "varmepumpe",
+    "city": "oslo",
+    "subtype": null,
+    "keyword": "varmepumpe pris oslo",
+    "slug": "varmepumpe-pris-oslo",
+    "title_no": "Varmepumpe pris Oslo 2026: Hva koster det egentlig?"
+  },
+  {
+    "id": "stromsregning-for-hoy-vinter",
+    "mode": 2,
+    "service": "varmepumpe",
+    "city": null,
+    "subtype": "problem-first",
+    "keyword": "strømregning for høy vinter løsning",
+    "slug": "stromsregning-for-hoy-vinter",
+    "title_no": "Strømregningen er for høy om vinteren — hva gjør du?"
+  },
+  {
+    "id": "enova-stotte-varmepumpe",
+    "mode": "enova",
+    "service": "varmepumpe",
+    "city": null,
+    "subtype": null,
+    "keyword": "enova støtte varmepumpe søknad",
+    "slug": "enova-stotte-varmepumpe",
+    "title_no": "Slik søker du Enova-støtte til varmepumpe i 2026"
+  },
+  {
+    "id": "varmepumpe-pris-bergen",
+    "mode": 1,
+    "service": "varmepumpe",
+    "city": "bergen",
+    "subtype": null,
+    "keyword": "varmepumpe pris bergen",
+    "slug": "varmepumpe-pris-bergen",
+    "title_no": "Varmepumpe pris Bergen 2026: Hva koster det egentlig?"
+  },
+  {
+    "id": "varmepumpe-pris-stavanger",
+    "mode": 1,
+    "service": "varmepumpe",
+    "city": "stavanger",
+    "subtype": null,
+    "keyword": "varmepumpe pris stavanger",
+    "slug": "varmepumpe-pris-stavanger",
+    "title_no": "Varmepumpe pris Stavanger 2026: Hva koster det egentlig?"
+  },
+  {
+    "id": "varmepumpe-pris-norge",
+    "mode": 1,
+    "service": "varmepumpe",
+    "city": "national",
+    "subtype": null,
+    "keyword": "varmepumpe pris norge",
+    "slug": "varmepumpe-pris",
+    "title_no": "Varmepumpe pris Norge 2026: Komplett prisoversikt"
+  },
+  {
+    "id": "takskifting-pris-oslo",
+    "mode": 1,
+    "service": "takskifting",
+    "city": "oslo",
+    "subtype": null,
+    "keyword": "takskifting pris oslo",
+    "slug": "takskifting-pris-oslo",
+    "title_no": "Takskifting pris Oslo 2026: Hva koster det egentlig?"
+  },
+  {
+    "id": "takskifting-pris-bergen",
+    "mode": 1,
+    "service": "takskifting",
+    "city": "bergen",
+    "subtype": null,
+    "keyword": "takskifting pris bergen",
+    "slug": "takskifting-pris-bergen",
+    "title_no": "Takskifting pris Bergen 2026: Hva koster det egentlig?"
+  },
+  {
+    "id": "takskifting-pris-stavanger",
+    "mode": 1,
+    "service": "takskifting",
+    "city": "stavanger",
+    "subtype": null,
+    "keyword": "takskifting pris stavanger",
+    "slug": "takskifting-pris-stavanger",
+    "title_no": "Takskifting pris Stavanger 2026: Hva koster det egentlig?"
+  },
+  {
+    "id": "takskifting-pris-norge",
+    "mode": 1,
+    "service": "takskifting",
+    "city": "national",
+    "subtype": null,
+    "keyword": "takskifting pris norge",
+    "slug": "takskifting-pris",
+    "title_no": "Takskifting pris Norge 2026: Komplett prisoversikt"
+  },
+  {
+    "id": "tak-lekker-etter-regn",
+    "mode": 2,
+    "service": "takskifting",
+    "city": null,
+    "subtype": "problem-first",
+    "keyword": "tak lekker etter regn",
+    "slug": "tak-lekker-etter-regn",
+    "title_no": "Taket lekker etter regn — hva gjør du nå?"
+  },
+  {
+    "id": "luft-luft-vs-luft-vann",
+    "mode": 1,
+    "service": "varmepumpe",
+    "city": "national",
+    "subtype": "comparison",
+    "keyword": "luft luft vs luft vann varmepumpe",
+    "slug": "luft-luft-vs-luft-vann-varmepumpe",
+    "title_no": "Luft-luft vs luft-vann varmepumpe: Hva skal du velge?"
+  },
+  {
+    "id": "enova-stotte-belop",
+    "mode": "enova",
+    "service": "varmepumpe",
+    "city": null,
+    "subtype": null,
+    "keyword": "enova støtte varmepumpe beløp 2026",
+    "slug": "enova-stotte-varmepumpe-belop",
+    "title_no": "Enova støtte varmepumpe 2026 — hvor mye får du?"
+  },
+  {
+    "id": "enova-kvalifiserer",
+    "mode": "enova",
+    "service": "varmepumpe",
+    "city": null,
+    "subtype": null,
+    "keyword": "varmepumpe enova kvalifiserer",
+    "slug": "varmepumpe-enova-kvalifiserer",
+    "title_no": "Hvilke varmepumper kvalifiserer for Enova-støtte?"
+  }
+]
