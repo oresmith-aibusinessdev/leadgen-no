@@ -21,22 +21,23 @@ type PageData = {
   city: string
   mode: number | string
   html: string
+  generated?: string
 }
 
 // ── Pricing lookup ───────────────────────────────────────────────────────────
 
 const pricing: Record<string, { hero: string; stat1: string; stat2: string; stat3: string; label1: string; label2: string; label3: string }> = {
   varmepumpe: {
-    hero: "15 000–170 000 kr",
+    hero: "15 000–200 000 kr",
     stat1: "20 000 kr", label1: "Gjennomsnitt luft-luft",
     stat2: "120 000 kr", label2: "Gjennomsnitt luft-vann",
-    stat3: "40 000 kr", label3: "Maks Enova-støtte",
+    stat3: "20 000 kr", label3: "Maks Enova-støtte (luft-vann)",
   },
   takskifting: {
-    hero: "45 000–80 000 kr",
-    stat1: "60 000 kr", label1: "Gjennomsnittlig pris",
-    stat2: "2 300 kr/m²", label2: "Pris per kvadratmeter",
-    stat3: "1–3 dager", label3: "Typisk prosjekttid",
+    hero: "150 000–350 000 kr",
+    stat1: "fra 150 000 kr", label1: "Typisk totalpris enebolig",
+    stat2: "2 000–3 500 kr/m²", label2: "Pris per kvadratmeter",
+    stat3: "2–5 dager", label3: "Typisk prosjekttid",
   },
 }
 
@@ -62,6 +63,11 @@ function useCountUp(target: number, active: boolean, duration = 1200) {
   return value
 }
 
+const statHeading: Record<string, string> = {
+  varmepumpe: "Typiske kostnader for varmepumpe",
+  takskifting: "Typiske kostnader for takskifting",
+}
+
 function StatBar({ service }: { service: string }) {
   const p = pricing[service]
   const ref = useRef<HTMLDivElement>(null)
@@ -76,7 +82,10 @@ function StatBar({ service }: { service: string }) {
   if (!p) return null
   return (
     <div ref={ref} className="bg-stone-100 border-y border-stone-200">
-      <div className="max-w-6xl mx-auto px-6 py-10 grid grid-cols-3 gap-6 text-center">
+      <div className="max-w-6xl mx-auto px-6 pt-8 pb-2 text-center">
+        <p className="text-xs font-semibold text-stone-400 uppercase tracking-widest">{statHeading[service]}</p>
+      </div>
+      <div className="max-w-6xl mx-auto px-6 py-6 grid grid-cols-3 gap-6 text-center">
         {[{ v: p.stat1, l: p.label1 }, { v: p.stat2, l: p.label2 }, { v: p.stat3, l: p.label3 }].map(({ v, l }) => (
           <div key={l} style={{ opacity: inView ? 1 : 0, transform: inView ? "translateY(0)" : "translateY(12px)", transition: "opacity 0.5s ease, transform 0.5s ease" }}>
             <p className="text-2xl lg:text-3xl font-bold text-stone-900">{v}</p>
@@ -84,7 +93,61 @@ function StatBar({ service }: { service: string }) {
           </div>
         ))}
       </div>
+      <p className="text-center text-xs text-stone-400 pb-6">Veiledende tall — faktisk pris avhenger av bolig, region og valgt produkt</p>
     </div>
+  )
+}
+
+const STEP_ICONS = [
+  // Form icon
+  <svg key="form" width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2" stroke="white" strokeWidth="1.8"/><path d="M8 9h8M8 13h5" stroke="white" strokeWidth="1.8" strokeLinecap="round"/></svg>,
+  // People icon
+  <svg key="people" width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="white" strokeWidth="1.8"/><circle cx="16" cy="10" r="2.5" stroke="white" strokeWidth="1.8"/><path d="M3 18c0-3 2.5-5 6-5s6 2 6 5" stroke="white" strokeWidth="1.8" strokeLinecap="round"/><path d="M16 14c2 0 4 1 4 3.5" stroke="white" strokeWidth="1.8" strokeLinecap="round"/></svg>,
+  // Phone icon
+  <svg key="phone" width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M6.5 4h2a1 1 0 0 1 1 1l.5 3a1 1 0 0 1-.4.9L8.5 10s1 2 2.5 3.5S14 16 14 16l1.1-1.1a1 1 0 0 1 .9-.4l3 .5a1 1 0 0 1 .9 1L20 18a2 2 0 0 1-2 2C8 20 4 11 4 6.5A2 2 0 0 1 6.5 4z" stroke="white" strokeWidth="1.8" strokeLinejoin="round"/></svg>,
+]
+
+function HowItWorks({ service }: { service: string }) {
+  const steps = service === "varmepumpe"
+    ? [
+        { title: "Fyll inn skjemaet", desc: "Navn, adresse og hva du trenger hjelp med. Tar under ett minutt." },
+        { title: "Vi finner installatører", desc: "Vi videresender til godkjente håndverkere i ditt nærområde." },
+        { title: "Du mottar tilbud", desc: "Installatørene tar kontakt direkte — ingen forpliktelse." },
+      ]
+    : [
+        { title: "Fyll inn skjemaet", desc: "Navn, adresse og hva du trenger hjelp med. Tar under ett minutt." },
+        { title: "Vi finner takmenn", desc: "Vi videresender til godkjente taktekker i ditt nærområde." },
+        { title: "Du mottar tilbud", desc: "Håndverkerne tar kontakt direkte — ingen forpliktelse." },
+      ]
+
+  return (
+    <section className="py-16 px-6 bg-white">
+      <div className="max-w-4xl mx-auto text-center">
+        <p className="text-xs font-bold text-blue-600 tracking-widest uppercase mb-3">Slik fungerer det</p>
+        <h2 className="text-3xl font-extrabold text-stone-900 tracking-tight mb-14">Tre steg til gratis tilbud</h2>
+        <div className="flex flex-col sm:flex-row items-start justify-center gap-0">
+          {steps.map((step, i) => (
+            <>
+              <div key={i} className="flex-1 flex flex-col items-center gap-4 text-center px-4">
+                <div className="w-16 h-16 rounded-full bg-blue-600 flex items-center justify-center shrink-0">
+                  {STEP_ICONS[i]}
+                </div>
+                <div className="flex flex-col items-center gap-2">
+                  <span className="text-xs font-bold text-blue-600 tracking-widest uppercase">Steg {i + 1}</span>
+                  <p className="text-base font-bold text-stone-900">{step.title}</p>
+                  <p className="text-sm text-stone-500 leading-relaxed">{step.desc}</p>
+                </div>
+              </div>
+              {i < steps.length - 1 && (
+                <div key={`connector-${i}`} className="hidden sm:flex items-start pt-8 shrink-0 w-16 justify-center">
+                  <svg width="64" height="2" viewBox="0 0 64 2"><line x1="0" y1="1" x2="64" y2="1" stroke="#E7E5E0" strokeWidth="2" strokeDasharray="6 4"/></svg>
+                </div>
+              )}
+            </>
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -119,12 +182,12 @@ function LeadForm({ service, slug, keyword }: { service: string; slug: string; k
   }
 
   return (
-    <Card className="p-8 shadow-md border-stone-200 bg-white">
+    <Card id="lead-form" className="p-8 shadow-md border-stone-200 bg-white">
       <Badge className="mb-3 bg-blue-50 text-blue-700 hover:bg-blue-50 border-0">Gratis og uforpliktende</Badge>
       <h3 className="text-xl font-bold text-stone-900 mb-1">
         {isPumpe ? "Finn godkjent installatør" : "Få tilbud fra takmenn"}
       </h3>
-      <p className="text-stone-500 text-sm mb-6">Svar innen 1 time via e-post og SMS</p>
+      <p className="text-stone-500 text-sm mb-6">Fyll inn skjemaet — vi videresender til godkjente håndverkere nær deg</p>
       <form onSubmit={handleSubmit} className="space-y-3">
         <input required name="name" type="text" placeholder="Fullt navn" className="w-full border border-stone-200 rounded-xl px-4 py-3 text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm bg-white transition-shadow" />
         <input required name="address" type="text" placeholder="Adresse" className="w-full border border-stone-200 rounded-xl px-4 py-3 text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm bg-white transition-shadow" />
@@ -132,10 +195,19 @@ function LeadForm({ service, slug, keyword }: { service: string; slug: string; k
         {isPumpe && (
           <select name="pump_type" className="w-full border border-stone-200 rounded-xl px-4 py-3 text-stone-500 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm bg-white">
             <option value="">Velg pumpetype</option>
-            <option value="luft-luft">Luft-luft (inntil 10 000 kr Enova-støtte)</option>
-            <option value="luft-vann">Luft-vann (inntil 40 000 kr Enova-støtte)</option>
+            <option value="luft-luft">Luft-luft (ingen nasjonal Enova-støtte)</option>
+            <option value="luft-vann">Luft-vann (inntil 20 000 kr Enova-støtte)</option>
+            <option value="bergvarme">Bergvarme/væske-vann (inntil 40 000 kr Enova-støtte)</option>
+            <option value="usikker">Usikker — trenger rådgivning</option>
           </select>
         )}
+        <div className="flex items-start gap-2 pt-1">
+          <input required type="checkbox" name="consent" id="consent" className="mt-0.5 shrink-0 accent-blue-600" />
+          <label htmlFor="consent" className="text-xs text-stone-500 leading-relaxed">
+            Jeg samtykker til at kontaktopplysningene mine deles med godkjente håndverkere for tilbudsforespørsel. Se vår{" "}
+            <a href="/personvern" className="underline hover:text-stone-700">personvernerklæring</a>.
+          </label>
+        </div>
         {status === "error" && (
           <p className="text-red-500 text-xs">Noe gikk galt. Prøv igjen.</p>
         )}
@@ -187,6 +259,10 @@ function extractFaqs(html: string): { q: string; a: string }[] {
 function buildJsonLd(data: PageData): object {
   const base = "https://handverksguiden.no"
   const faqs = extractFaqs(data.html)
+  const cityName = data.city && data.city !== "national"
+    ? data.city.charAt(0).toUpperCase() + data.city.slice(1)
+    : null
+
   const graph: object[] = [
     {
       "@type": "WebPage",
@@ -194,6 +270,19 @@ function buildJsonLd(data: PageData): object {
       name: data.title,
       url: `${base}/${data.slug}`,
       inLanguage: "nb-NO",
+      ...(data.generated ? { dateModified: data.generated } : {}),
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": `${base}/#business`,
+      name: "Håndverksguiden",
+      url: base,
+      description: "Finn godkjente varmepumpe-installatører og taktekkere i ditt område. Gratis og uforpliktende tilbud.",
+      serviceType: data.service === "varmepumpe" ? "Varmepumpe installasjon" : "Takskifting",
+      areaServed: cityName
+        ? { "@type": "City", name: cityName }
+        : { "@type": "Country", name: "Norge" },
+      priceRange: data.service === "varmepumpe" ? "15 000 - 200 000 kr" : "150 000 - 350 000 kr",
     },
   ]
   if (faqs.length > 0) {
@@ -249,16 +338,12 @@ export default function ContentPageTemplate({ data }: { data: PageData }) {
             </FadeIn>
             <FadeIn delay={100}>
               <div className="space-y-3 mb-6">
-                {["Godkjente og vurderte håndverkere", "Gratis og uforpliktende tilbud", "Svar innen 1 time"].map((t) => (
+                {["Godkjente og vurderte håndverkere", "Gratis og uforpliktende tilbud", "Vi videreformidler til installatører i ditt område"].map((t) => (
                   <div key={t} className="flex items-center gap-3">
                     <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
                     <span className="text-sm text-stone-700">{t}</span>
                   </div>
                 ))}
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-amber-400">★★★★★</span>
-                <span className="text-sm text-stone-500">4.8 av 5 — 150+ vurderinger</span>
               </div>
             </FadeIn>
           </div>
@@ -271,9 +356,22 @@ export default function ContentPageTemplate({ data }: { data: PageData }) {
       {/* Stat bar */}
       <StatBar service={data.service} />
 
+      {/* How it works */}
+      <HowItWorks service={data.service} />
+
       {/* Article content */}
       <section className="max-w-3xl mx-auto px-6 py-16">
         <FadeIn>
+          {data.generated && (
+            <p className="text-xs text-stone-400 mb-6">
+              Sist oppdatert:{" "}
+              {new Date(data.generated).toLocaleDateString("nb-NO", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })}
+            </p>
+          )}
           <article
             className="prose prose-stone max-w-none prose-h2:text-2xl prose-h2:font-semibold prose-h2:mt-12 prose-h2:mb-4 prose-h3:text-lg prose-h3:font-semibold prose-h3:mt-8 prose-p:leading-relaxed prose-p:text-stone-600 prose-table:text-sm prose-th:font-semibold prose-th:bg-stone-50 prose-td:py-3 prose-li:text-stone-600 prose-li:leading-relaxed prose-blockquote:border-l-blue-400 prose-blockquote:bg-blue-50 prose-blockquote:rounded-r-xl prose-blockquote:py-2 prose-a:text-blue-600 prose-a:no-underline hover:prose-a:underline"
             dangerouslySetInnerHTML={{ __html: data.html }}
@@ -288,7 +386,10 @@ export default function ContentPageTemplate({ data }: { data: PageData }) {
             <p className="font-semibold text-stone-900 text-lg">Klar til å gå videre?</p>
             <p className="text-stone-500 text-sm mt-1">Få 3 uforpliktende tilbud fra godkjente håndverkere i ditt område.</p>
           </div>
-          <Button className="shrink-0 bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-8 py-6 hover:shadow-lg active:scale-[0.98] transition-all">
+          <Button
+            onClick={() => document.getElementById("lead-form")?.scrollIntoView({ behavior: "smooth" })}
+            className="shrink-0 bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-8 py-6 hover:shadow-lg active:scale-[0.98] transition-all"
+          >
             Få gratis tilbud →
           </Button>
         </div>

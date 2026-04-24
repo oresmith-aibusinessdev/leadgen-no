@@ -5,23 +5,25 @@ keyword: "varmepumpe enova kvalifiserer"
 service: "varmepumpe"
 city: "national"
 mode: enova
-generated: "2026-04-18T14:46:59.742Z"
+generated: "2026-04-21T23:16:10.245Z"
 ---
 
 # Hvilke varmepumper kvalifiserer for Enova-støtte?
 
-Luft-luft varmepumper kvalifiserer for inntil 10 000 NOK i Enova-støtte, mens luft-vann varmepumper gir inntil 40 000 NOK. Du søker **etter** installasjon via enova.no/minsoknad. Tre krav er ufravikelige: installatøren må være Enova-godkjent, du trenger faktura og serienummer, og søknaden sendes digitalt. Behandlingstiden er 4–6 uker.
+Luft-vann-varmepumper kvalifiserer for inntil 20 000 kr, bergvarme/væske-vann gir inntil 40 000 kr, og varmepumpebereder gir inntil 5 000 kr. Luft-luft-pumper får ingen nasjonal Enova-støtte. Det viktigste kravet: søknaden må godkjennes av Enova **før** installasjonen starter. Installatøren må være registrert i Enovas leverandørregister.
 
 ---
 
 ## Hvor mye kan du få i Enova-støtte?
 
-| Pumpetype | Enova-støtte | Typisk installasjonskostnad | Estimert kostnad etter støtte |
+| Varmepumpetype | Enova-støtte | Typisk installasjonskostnad | Estimert kostnad etter støtte |
 |---|---|---|---|
-| Luft-luft varmepumpe | Inntil 10 000 NOK | 15 000–30 000 NOK | 5 000–20 000 NOK |
-| Luft-vann varmepumpe | Inntil 40 000 NOK | 80 000–150 000 NOK | 40 000–110 000 NOK |
+| Luft-luft | 0 kr | 15 000–25 000 kr | 15 000–25 000 kr |
+| Luft-vann | Inntil 20 000 kr | 60 000–120 000 kr | 40 000–100 000 kr |
+| Bergvarme / væske-vann | Inntil 40 000 kr | 150 000–300 000 kr | 110 000–260 000 kr |
+| Varmepumpebereder | Inntil 5 000 kr | 10 000–20 000 kr | 5 000–15 000 kr |
 
-> **Merk:** Totalkostnad etter støtte er veiledende og avhenger av boligstørrelse, leverandør og installasjonskompleksitet. Enova-støtten kan ikke kombineres med kommunale tilskudd i enkelte kommuner – sjekk din kommunes regler før du søker.
+> **Merk:** Maksimal total Enova-støtte per bolig i perioden 2025–2028 er **100 000 kr**. Støtten kan ikke kombineres med kommunale tilskudd i enkelte kommuner – sjekk dette med din kommune før du søker.
 
 ---
 
@@ -33,92 +35,88 @@ Luft-luft varmepumper kvalifiserer for inntil 10 000 NOK i Enova-støtte, mens l
   "@type": "HowTo",
   "name": "Slik søker du om Enova-støtte til varmepumpe",
   "step": [
-    { "@type": "HowToStep", "position": 1, "name": "Velg godkjent installatør" },
-    { "@type": "HowToStep", "position": 2, "name": "Få varmepumpen installert" },
-    { "@type": "HowToStep", "position": 3, "name": "Motta faktura og serienummer" },
-    { "@type": "HowToStep", "position": 4, "name": "Opprett bruker på enova.no" },
-    { "@type": "HowToStep", "position": 5, "name": "Fyll ut søknadsskjema" },
-    { "@type": "HowToStep", "position": 6, "name": "Last opp dokumentasjon" },
-    { "@type": "HowToStep", "position": 7, "name": "Vent på utbetaling" }
+    { "@type": "HowToStep", "position": 1, "name": "Velg riktig varmepumpetype" },
+    { "@type": "HowToStep", "position": 2, "name": "Finn en Enova-godkjent installatør" },
+    { "@type": "HowToStep", "position": 3, "name": "Innhent tilbud og avtal installasjon" },
+    { "@type": "HowToStep", "position": 4, "name": "Send søknad til Enova før installasjon" },
+    { "@type": "HowToStep", "position": 5, "name": "Vent på godkjenning (4–6 uker)" },
+    { "@type": "HowToStep", "position": 6, "name": "Gjennomfør installasjonen" },
+    { "@type": "HowToStep", "position": 7, "name": "Last opp dokumentasjon og motta støtten" }
   ]
 }
 ```
 
-**Trinn 1 – Velg en Enova-godkjent installatør**
-Før du bestiller noe som helst, kontroller at installatøren er registrert som Enova-godkjent. Dette er det vanligste avslagspunktet. Be om skriftlig bekreftelse på godkjenningen.
+**Trinn 1 – Velg riktig varmepumpetype**
+Avklar hvilken type varmepumpe som passer boligen din. Husk at luft-luft ikke gir Enova-støtte. Luft-vann og bergvarme gir høyest støttebeløp og anbefales for hus med vannbåren varme.
 
-**Trinn 2 – La varmepumpen bli installert**
-Søknaden sendes alltid etter installasjon, aldri før. Enova gir ikke forhåndstilsagn på støtte til varmepumper i privatmarkedet. Installasjonen må følge gjeldende tekniske krav.
+**Trinn 2 – Finn en Enova-godkjent installatør**
+Installatøren må være registrert i Enovas leverandørregister. Søk på enova.no eller bruk en tjeneste som kobler deg med forhåndsgodkjente fagfolk. En ugodkjent installatør gjør hele søknaden ugyldig.
 
-**Trinn 3 – Motta faktura og serienummer**
-Sørg for at fakturaen spesifiserer varmepumpens modell og at serienummeret er tydelig angitt. Disse to dokumentene er obligatoriske for godkjent søknad.
+**Trinn 3 – Innhent tilbud og avtal installasjon**
+Be om skriftlig tilbud fra installatøren. Avtal en tentativ installasjonsdato, men **ikke** start arbeidet ennå. Alle detaljer om pumpemodell og serienummer bør være avklart på dette stadiet.
 
-**Trinn 4 – Opprett eller logg inn på enova.no/minsoknad**
-Gå til den offisielle søknadsportalen. Bruk BankID for å identifisere deg. Pass på at adressen på kontoen din samsvarer med installasjonsadressen.
+**Trinn 4 – Send søknad til Enova før installasjon**
+Logg inn på enova.no med BankID og fyll ut søknadsskjemaet. Oppgi pumpetype, modell og hvilken Enova-godkjent installatør du skal bruke. Dette trinnet er kritisk – søknaden må sendes og godkjennes **før** første spade settes i jorda.
 
-**Trinn 5 – Fyll ut søknadsskjemaet**
-Oppgi type varmepumpe, installatørens navn og organisasjonsnummer, installasjonsadresse og dato for ferdigstillelse. Svar nøyaktig og fullstendig – ufullstendige søknader forsinker behandlingen.
+**Trinn 5 – Vent på godkjenning**
+Enovas behandlingstid er **4–6 uker**. Du vil motta svar på e-post. Ikke bestill installatøren til å starte arbeidet før du har skriftlig godkjenning fra Enova.
 
-**Trinn 6 – Last opp faktura og serienummer**
-Dokumentene lastes opp direkte i portalen. Aksepterte formater er vanligvis PDF og JPG. Filen må være leselig – uskarpe bilder er en hyppig avslagsårsak.
+**Trinn 6 – Gjennomfør installasjonen**
+Når godkjenningen er på plass, kan installatøren sette i gang. Sørg for at alt utføres av den samme Enova-godkjente installatøren som er oppgitt i søknaden.
 
-**Trinn 7 – Vent på svar og utbetaling**
-Behandlingstiden er 4–6 uker. Støtten utbetales til din registrerte bankkonto. Du kan følge status i MinSøknad-portalen underveis.
+**Trinn 7 – Last opp dokumentasjon og motta støtten**
+Etter fullført installasjon laster du opp faktura fra godkjent installatør og serienummer på varmepumpen i Enovas portal. Når dokumentasjonen er godkjent, utbetales støtten direkte til din bankkonto.
 
 ---
 
 ## Vanlige feil som fører til avslag
 
-Disse feilene er de hyppigst registrerte avslagsårsakene i Enova-søknader om varmepumpestøtte:
-
-- **Ikke-godkjent installatør.** Dersom installatøren mangler Enova-godkjenning på installasjonsdatoen, avslås søknaden uansett hvor godt alt annet er dokumentert.
-- **Søknad sendt før installasjon.** Enova aksepterer ikke søknader der installasjonen ikke er gjennomført. Installeringsdato må være før innsendingsdato.
-- **Manglende eller feilaktig serienummer.** Et serienummer som ikke kan verifiseres mot pumpemodellen, er tilstrekkelig grunn for avslag.
-- **Kombinasjon med kommunalt tilskudd.** I kommuner der Enova-støtten ikke kan kombineres med lokale ordninger, og begge er søkt, kan Enova-søknaden avvises. Sjekk dette på forhånd.
-- **Faktura mangler nødvendig spesifikasjon.** En faktura som kun viser totalbeløp uten å identifisere pumpemodell og installatørens organisasjonsnummer, godkjennes vanligvis ikke.
+- **Installasjon startet før søknaden ble godkjent.** Dette er den vanligste og mest alvorlige feilen. Enova refunderer ikke kostnader til installasjoner som allerede er gjennomført.
+- **Bruk av installatør som ikke er i Enovas leverandørregister.** Selv om arbeidet er fagmessig utført, vil søknaden avvises dersom installatøren mangler godkjenning.
+- **Feil eller manglende dokumentasjon.** Faktura uten spesifisert serienummer, eller faktura utstedt til feil navn/adresse, er hyppige årsaker til forsinkelse og avslag.
+- **Søknad om støtte til luft-luft-varmepumpe.** Mange søkere er ikke klar over at denne pumpetypen ikke kvalifiserer for nasjonal Enova-støtte.
+- **Kombinering av støtte med kommunalt tilskudd uten å sjekke regelverket.** I enkelte kommuner er dette ikke tillatt, og dobbel støtte kan kreves tilbakebetalt.
 
 ---
 
 ## Hvilke installatører er godkjent av Enova?
 
-Enova stiller krav om at installatøren som har utført arbeidet, er offisielt registrert og godkjent i Enovas system. Godkjente installatører har gjennomgått nødvendig opplæring og er kjent med dokumentasjonskravene i søknadsprosessen.
+For å motta Enova-støtte **må** installatøren være registrert i Enovas offisielle leverandørregister. Kravet gjelder uavhengig av om installatøren ellers er sertifisert eller erfaren. Du finner leverandørregisteret direkte på enova.no.
 
-Du kan bekrefte en installatørs status direkte på enova.no, eller spørre installatøren om å fremvise sin godkjenningsdokumentasjon skriftlig før arbeidsavtale inngås.
+Mange godkjente installatører er godt kjent med søknadsprosessen og kan hjelpe deg med å fylle ut søknadsskjemaet, sikre korrekt dokumentasjon og overholde tidsfrister. Å velge riktig installatør fra starten sparer deg for både tid og risiko for avslag.
 
-**Mange godkjente installatører tilbyr i dag å hjelpe deg med hele søknadsprosessen** – inkludert riktig fakturaspesifikasjon og opplasting av dokumenter. Dette reduserer risikoen for avslag betydelig og sparer deg for tid.
-
-> Bruk søkefunksjonen vår for å finne godkjente varmepumpeinstallatører i ditt område som hjelper deg gjennom søknaden.
+**Bruk tjenesten vår for å bli satt i kontakt med Enova-godkjente varmepumpeinstallatører i ditt område – de hjelper deg gjennom hele søknadsprosessen.**
 
 ---
 
 ## Vanlige spørsmål
 
-**Kan jeg søke om Enova-støtte til luft-luft varmepumpe?**
-Ja. Luft-luft varmepumper kvalifiserer for inntil 10 000 NOK i støtte fra Enova, forutsatt at installatøren er Enova-godkjent og alle dokumentasjonskrav er oppfylt.
+**Kan jeg søke Enova-støtte til en luft-luft-varmepumpe?**
+Nei. Det finnes ingen nasjonal Enova-støtte til luft-luft-varmepumper per 2025–2026. Du kan likevel undersøke om din kommune tilbyr lokale tilskudd for denne pumpetypen.
 
-**Hva skjer hvis jeg allerede har mottatt kommunal støtte til varmepumpen?**
-I enkelte kommuner kan ikke Enova-støtten kombineres med kommunale tilskudd. Sjekk din kommunes tilskuddsvilkår og Enovas gjeldende regelverk før du søker begge ordningene.
+**Hva skjer hvis jeg starter installasjonen før søknaden er godkjent?**
+Enova avslår søknaden. Støtten gjelder kun for installasjoner som ikke er påbegynt på søknadstidspunktet. Det finnes ingen dispensasjonsordning for dette kravet.
 
-**Hvor lang tid tar det fra jeg sender søknaden til pengene er på konto?**
-Enovas behandlingstid er 4–6 uker fra mottatt og komplett søknad. Ufullstendig dokumentasjon forlenger denne tiden, da Enova vil etterspørre manglende opplysninger.
+**Kan jeg kombinere Enova-støtten med støtte fra kommunen?**
+Ikke alltid. I enkelte kommuner er kommunalt tilskudd og Enova-støtte gjensidig utelukkende. Sjekk med din kommune og les Enovas vilkår nøye før du søker begge steder.
 
-**Kan installatøren søke på mine vegne?**
-Søknaden sendes av huseier via enova.no/minsoknad med BankID-innlogging. Mange godkjente installatører hjelper likevel med å forberede dokumentasjonen og fylle ut skjemaet korrekt, slik at du enkelt kan sende det selv.
+**Hvor lang tid tar det å få pengene utbetalt?**
+Behandlingstiden hos Enova er 4–6 uker fra søknaden er sendt. Etter at godkjent dokumentasjon er lastet opp, skjer utbetalingen normalt innen noen uker.
 
-**Gjelder støtten også fritidsboliger og hytter?**
-Enovas privatmarkedsstøtte til varmepumper er primært rettet mot helårsboliger. Sjekk Enovas offisielle vilkår for eventuelle unntak eller særordninger som kan gjelde for din boligtype.
+**Hva er maksimal støtte jeg kan få fra Enova til boligen min?**
+Maksimal total Enova-støtte per bolig er **100 000 kr** i perioden 2025–2028. Støtten gjelder på tvers av alle tiltak, ikke bare varmepumpe.
 
 ---
 
 ## Få hjelp med Enova-søknaden
 
-En godkjent installatør gjør søknadsprosessen enklere – og reduserer risikoen for avslag. Våre partnere kjenner Enovas krav, sørger for riktig fakturadokumentasjon og veileder deg gjennom MinSøknad. Finn en godkjent varmepumpeinstallatør i ditt område i dag, og få mest mulig ut av de inntil 40 000 kronene du kan ha krav på.
+Søknadsprosessen kan være tidkrevende, og én feil kan koste deg alt. Våre Enova-godkjente installatører kjenner kravene og hjelper deg med papirarbeidet – fra første søknad til utbetaling. Fyll ut skjemaet nedenfor, så kobler vi deg med en kvalifisert fagperson i ditt område. Gratis og uforpliktende.
 
-**[Finn godkjent installatør nær deg →]**
+**[Få tilbud fra Enova-godkjent installatør →]**
 
 ---
 
-*Sist oppdatert: 18. april 2026*
+*Sist oppdatert: 22. april 2026. Kilde: novap.no, desember 2025.*
 
 ---
 
@@ -129,50 +127,50 @@ En godkjent installatør gjør søknadsprosessen enklere – og reduserer risiko
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Kan jeg søke om Enova-støtte til luft-luft varmepumpe?",
+      "name": "Kan jeg søke Enova-støtte til en luft-luft-varmepumpe?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Luft-luft varmepumper kvalifiserer for inntil 10 000 NOK i støtte fra Enova, forutsatt at installatøren er Enova-godkjent og alle dokumentasjonskrav er oppfylt."
+        "text": "Nei. Det finnes ingen nasjonal Enova-støtte til luft-luft-varmepumper per 2025–2026. Du kan likevel undersøke om din kommune tilbyr lokale tilskudd for denne pumpetypen."
       }
     },
     {
       "@type": "Question",
-      "name": "Hva skjer hvis jeg allerede har mottatt kommunal støtte til varmepumpen?",
+      "name": "Hva skjer hvis jeg starter installasjonen før søknaden er godkjent?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "I enkelte kommuner kan ikke Enova-støtten kombineres med kommunale tilskudd. Sjekk din kommunes tilskuddsvilkår og Enovas gjeldende regelverk før du søker begge ordningene."
+        "text": "Enova avslår søknaden. Støtten gjelder kun for installasjoner som ikke er påbegynt på søknadstidspunktet. Det finnes ingen dispensasjonsordning for dette kravet."
       }
     },
     {
       "@type": "Question",
-      "name": "Hvor lang tid tar det fra jeg sender søknaden til pengene er på konto?",
+      "name": "Kan jeg kombinere Enova-støtten med støtte fra kommunen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Enovas behandlingstid er 4–6 uker fra mottatt og komplett søknad. Ufullstendig dokumentasjon forlenger denne tiden, da Enova vil etterspørre manglende opplysninger."
+        "text": "Ikke alltid. I enkelte kommuner er kommunalt tilskudd og Enova-støtte gjensidig utelukkende. Sjekk med din kommune og les Enovas vilkår nøye før du søker begge steder."
       }
     },
     {
       "@type": "Question",
-      "name": "Kan installatøren søke på mine vegne?",
+      "name": "Hvor lang tid tar det å få pengene utbetalt?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Søknaden sendes av huseier via enova.no/minsoknad med BankID-innlogging. Mange godkjente installatører hjelper likevel med å forberede dokumentasjonen og fylle ut skjemaet korrekt, slik at du enkelt kan sende det selv."
+        "text": "Behandlingstiden hos Enova er 4–6 uker fra søknaden er sendt. Etter at godkjent dokumentasjon er lastet opp, skjer utbetalingen normalt innen noen uker."
       }
     },
     {
       "@type": "Question",
-      "name": "Gjelder støtten også fritidsboliger og hytter?",
+      "name": "Hva er maksimal støtte jeg kan få fra Enova til boligen min?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Enovas privatmarkedsstøtte til varmepumper er primært rettet mot helårsboliger. Sjekk Enovas offisielle vilkår for eventuelle unntak eller særordninger som kan gjelde for din boligtype.\n\n---"
+        "text": "Maksimal total Enova-støtte per bolig er"
       }
     },
     {
       "@type": "Question",
-      "name": "[Finn godkjent installatør nær deg →]?",
+      "name": "[Få tilbud fra Enova-godkjent installatør →]?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "---\n\n*Sist oppdatert: 18. april 2026*"
+        "text": "---\n\n*Sist oppdatert: 22. april 2026. Kilde: novap.no, desember 2025.*"
       }
     }
   ]

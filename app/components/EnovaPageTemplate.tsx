@@ -6,16 +6,17 @@ import { Progress } from "@/components/ui/progress"
 import { Badge } from "@/components/ui/badge"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
+import { submitLead } from "@/app/actions/submitLead"
 
 // ── Data ────────────────────────────────────────────────────────────────────
 
 const steps = [
   { n: 1, title: "Velg Enova-godkjent installatør", body: "Bruk Enovas leverandørsøk på enova.no for å bekrefte at installatøren er registrert. En ikke-godkjent installatør diskvalifiserer søknaden automatisk." },
   { n: 2, title: "Innhent tilbud og bekreft støtteberettigelse", body: "Be installatøren bekrefte skriftlig at pumpemodellen kvalifiserer. Sjekk om kommunen din har egne tilskudd som ikke kan kombineres med Enova." },
-  { n: 3, title: "Gjennomfør installasjonen", body: "Søknaden kan ikke sendes inn før installasjonen er helt ferdig. Dette er et absolutt krav fra Enova." },
-  { n: 4, title: "Motta faktura med serienummer", body: "Kontroller at fakturaen inneholder serienummeret på varmepumpen — dette er obligatorisk dokumentasjon." },
-  { n: 5, title: "Logg inn på enova.no/minsoknad", body: "Logg inn med MinID eller BankID. Velg riktig støtteordning: «Luft-luft-varmepumpe» eller «Luft-vann-varmepumpe»." },
-  { n: 6, title: "Last opp dokumentasjon", body: "Last opp faktura fra godkjent installatør og serienummer. Sørg for at filene er leselige og ikke beskåret." },
+  { n: 3, title: "Send søknad til Enova FØR installasjon starter", body: "Gå til enova.no og send inn søknaden din FØR arbeidet begynner. Dette er et absolutt krav — søknad sendt etter at installasjonen er i gang eller fullført avvises automatisk." },
+  { n: 4, title: "Gjennomfør installasjonen etter godkjenning", body: "Når du har mottatt godkjenning fra Enova, kan installatøren gå i gang. Ikke start arbeidet før du har skriftlig bekreftelse." },
+  { n: 5, title: "Motta faktura med serienummer", body: "Kontroller at fakturaen inneholder serienummeret på varmepumpen — dette er obligatorisk dokumentasjon for å fullføre støttesøknaden." },
+  { n: 6, title: "Last opp dokumentasjon", body: "Logg inn på enova.no/minsoknad med MinID eller BankID. Last opp faktura og serienummer. Sørg for at filene er leselige og ikke beskåret." },
   { n: 7, title: "Vent på utbetaling", body: "Behandlingstiden er normalt 4–6 uker. Støtten utbetales direkte til din bankkonto." },
 ]
 
@@ -31,7 +32,7 @@ const faqs = [
   { q: "Kan jeg søke Enova-støtte selv, eller må installatøren gjøre det?", a: "Du søker selv via enova.no/minsoknad etter at installasjonen er ferdig. Installatøren kan hjelpe deg med dokumentasjon og i noen tilfeller sende søknaden på vegne av deg." },
   { q: "Må jeg søke innen en bestemt frist etter installasjonen?", a: "Enova opererer med søknadsfrister som kan endres. Søk så raskt som mulig etter at installasjonen er fullført, og sjekk gjeldende frister på enova.no." },
   { q: "Hva skjer om kommunen min også har tilskudd til varmepumpe?", a: "I enkelte kommuner kan ikke Enova-støtten kombineres med kommunale tilskudd. Kontakt kommunen eller Enova direkte for å avklare dette." },
-  { q: "Hva er forskjellen på luft-luft og luft-vann i søknadsprosessen?", a: "Søknadsprosessen er identisk, men du velger riktig kategori i skjemaet. Støttebeløpet er ulikt: inntil 10 000 kr for luft-luft og inntil 40 000 kr for luft-vann." },
+  { q: "Hva er forskjellen på luft-luft og luft-vann i søknadsprosessen?", a: "Luft-luft varmepumpe gir ingen nasjonal Enova-støtte. Luft-vann gir inntil 20 000 kr, mens bergvarme (væske-vann) gir inntil 40 000 kr. Søknadsprosessen er identisk for de to siste — du velger riktig kategori i skjemaet på enova.no." },
   { q: "Hva om søknaden min blir avvist?", a: "Du kan klage på Enovas vedtak. Klageprosessen beskrives i avslagsbrevet. Avslag handler vanligvis om manglende dokumentasjon som kan ettersendes." },
 ]
 
@@ -100,8 +101,8 @@ function SavingsBar() {
       <Progress value={progress} className="h-3 transition-all duration-1000" />
       <div className="flex justify-between mt-3">
         <div>
-          <p className="text-2xl font-bold text-stone-900">40 000 kr</p>
-          <p className="text-xs text-stone-400">Enova-støtte</p>
+          <p className="text-2xl font-bold text-stone-900">20 000 kr</p>
+          <p className="text-xs text-stone-400">Enova-støtte (luft-vann)</p>
         </div>
         <div className="text-right">
           <p className="text-2xl font-bold text-emerald-600">Gratis søk</p>
@@ -114,11 +115,11 @@ function SavingsBar() {
 
 function StatBar() {
   const { ref, inView } = useInView()
-  const s1 = useCountUp(40000, 1400, inView)
-  const s2 = useCountUp(10000, 1200, inView)
+  const s1 = useCountUp(20000, 1200, inView)
+  const s2 = useCountUp(40000, 1400, inView)
   const stats = [
     { value: s1, suffix: " kr", label: "Maks støtte (luft-vann)" },
-    { value: s2, suffix: " kr", label: "Maks støtte (luft-luft)" },
+    { value: s2, suffix: " kr", label: "Maks støtte (bergvarme)" },
     { value: inView ? "4–6" : "0", suffix: " uker", label: "Normal behandlingstid", raw: true },
   ]
   return (
@@ -188,22 +189,63 @@ function Accordion({ items }: { items: { q: string; a: string }[] }) {
 }
 
 function LeadForm() {
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle")
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    setStatus("loading")
+    const fd = new FormData(e.currentTarget)
+    const result = await submitLead({
+      name: fd.get("name") as string,
+      address: fd.get("address") as string,
+      phone: fd.get("phone") as string,
+      pump_type: fd.get("pump_type") as string | undefined,
+      service: "varmepumpe",
+      slug: "enova-stotte-varmepumpe",
+      keyword: "enova støtte varmepumpe",
+    })
+    setStatus(result.ok ? "success" : "error")
+  }
+
+  if (status === "success") {
+    return (
+      <Card className="p-8 shadow-md border-stone-200 bg-white text-center">
+        <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mx-auto mb-4">✓</div>
+        <h3 className="text-xl font-bold text-stone-900 mb-2">Takk! Vi har mottatt forespørselen din.</h3>
+        <p className="text-stone-500 text-sm">Vi videreformidler til godkjente Enova-installatører i ditt område.</p>
+      </Card>
+    )
+  }
+
   return (
     <Card className="p-8 shadow-md border-stone-200">
       <Badge className="mb-3 bg-blue-50 text-blue-700 hover:bg-blue-50 border-0">Gratis og uforpliktende</Badge>
       <h3 className="text-xl font-bold text-stone-900 mb-1">Finn godkjent installatør</h3>
-      <p className="text-stone-500 text-sm mb-6">Svar innen 1 time via e-post og SMS</p>
-      <form className="space-y-3">
-        <input type="text" placeholder="Fullt navn" className="w-full border border-stone-200 rounded-xl px-4 py-3 text-stone-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm transition-shadow" />
-        <input type="text" placeholder="Adresse" className="w-full border border-stone-200 rounded-xl px-4 py-3 text-stone-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm transition-shadow" />
-        <input type="tel" placeholder="Telefonnummer" className="w-full border border-stone-200 rounded-xl px-4 py-3 text-stone-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm transition-shadow" />
-        <select className="w-full border border-stone-200 rounded-xl px-4 py-3 text-stone-500 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm bg-white transition-shadow">
+      <p className="text-stone-500 text-sm mb-6">Fyll inn skjemaet — vi videresender til Enova-godkjente installatører nær deg</p>
+      <form onSubmit={handleSubmit} className="space-y-3">
+        <input required name="name" type="text" placeholder="Fullt navn" className="w-full border border-stone-200 rounded-xl px-4 py-3 text-stone-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm transition-shadow" />
+        <input required name="address" type="text" placeholder="Adresse" className="w-full border border-stone-200 rounded-xl px-4 py-3 text-stone-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm transition-shadow" />
+        <input required name="phone" type="tel" placeholder="Telefonnummer" className="w-full border border-stone-200 rounded-xl px-4 py-3 text-stone-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm transition-shadow" />
+        <select name="pump_type" className="w-full border border-stone-200 rounded-xl px-4 py-3 text-stone-500 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm bg-white transition-shadow">
           <option value="">Velg pumpetype</option>
-          <option>Luft-luft (inntil 10 000 kr støtte)</option>
-          <option>Luft-vann (inntil 40 000 kr støtte)</option>
+          <option value="luft-luft">Luft-luft (ingen nasjonal Enova-støtte)</option>
+          <option value="luft-vann">Luft-vann (inntil 20 000 kr støtte)</option>
+          <option value="vaske-vann">Bergvarme/væske-vann (inntil 40 000 kr støtte)</option>
         </select>
-        <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-6 rounded-xl transition-all hover:shadow-lg active:scale-[0.98] text-sm">
-          Få gratis tilbud fra godkjent installatør →
+        <div className="flex items-start gap-2 pt-1">
+          <input required type="checkbox" id="consent-enova" className="mt-0.5 shrink-0 accent-blue-600" />
+          <label htmlFor="consent-enova" className="text-xs text-stone-500 leading-relaxed">
+            Jeg samtykker til at kontaktopplysningene mine deles med godkjente installatører for tilbudsforespørsel. Se vår{" "}
+            <a href="/personvern" className="underline hover:text-stone-700">personvernerklæring</a>.
+          </label>
+        </div>
+        {status === "error" && <p className="text-red-500 text-xs">Noe gikk galt. Prøv igjen.</p>}
+        <Button
+          type="submit"
+          disabled={status === "loading"}
+          className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-6 rounded-xl transition-all hover:shadow-lg active:scale-[0.98] text-sm disabled:opacity-60"
+        >
+          {status === "loading" ? "Sender…" : "Få gratis tilbud fra godkjent installatør →"}
         </Button>
       </form>
       <p className="text-xs text-stone-400 text-center mt-4">Kun Enova-godkjente installatører · Ingen forpliktelse</p>
@@ -224,7 +266,7 @@ function BlogSection() {
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {relatedPosts.map((post, i) => (
           <FadeIn key={post.slug} delay={i * 80}>
-            <Link href={`/preview/${post.slug}`}>
+            <Link href={`/${post.slug}`}>
               <Card className="overflow-hidden border-stone-200 hover:shadow-md hover:-translate-y-1 transition-all duration-300 cursor-pointer h-full">
                 <div className={`${post.color} h-32 flex items-center justify-center`}>
                   <span className="text-4xl opacity-30">
@@ -256,7 +298,7 @@ function CitiesSection() {
               {cities.varmepumpe.map((city) => (
                 <Link
                   key={city}
-                  href={`/preview/varmepumpe-pris-${city.toLowerCase().replace(/ø/g, "o").replace(/å/g, "a").replace(/æ/g, "ae")}`}
+                  href={`/varmepumpe-pris-${city.toLowerCase().replace(/ø/g, "o").replace(/å/g, "a").replace(/æ/g, "ae")}`}
                   className="text-sm text-slate-300 hover:text-white hover:underline transition-colors"
                 >
                   Varmepumpe {city}
@@ -270,7 +312,7 @@ function CitiesSection() {
               {cities.takskifting.map((city) => (
                 <Link
                   key={city}
-                  href={`/preview/takskifting-pris-${city.toLowerCase().replace(/ø/g, "o").replace(/å/g, "a").replace(/æ/g, "ae")}`}
+                  href={`/takskifting-pris-${city.toLowerCase().replace(/ø/g, "o").replace(/å/g, "a").replace(/æ/g, "ae")}`}
                   className="text-sm text-slate-300 hover:text-white hover:underline transition-colors"
                 >
                   Takskifting {city}
@@ -286,7 +328,7 @@ function CitiesSection() {
           </div>
           <div className="flex gap-6 text-sm text-stone-400">
             <Link href="#" className="hover:text-white transition-colors">Om oss</Link>
-            <Link href="#" className="hover:text-white transition-colors">Personvern</Link>
+            <Link href="/personvern" className="hover:text-white transition-colors">Personvern</Link>
             <Link href="#" className="hover:text-white transition-colors">Kontakt</Link>
           </div>
         </div>
@@ -322,21 +364,17 @@ export default function EnovaPageTemplate() {
                 Slik søker du Enova-støtte til varmepumpe i 2026
               </h1>
               <p className="text-lg text-stone-500 leading-relaxed mb-8">
-                Du kan få inntil 40 000 kroner i støtte. Søknaden tar under 15 minutter — vi hjelper deg med å finne riktig godkjent installatør.
+                Du kan få inntil 20 000 kr til luft-vann, eller inntil 40 000 kr til bergvarme. Vi hjelper deg med å finne godkjent installatør og fylle ut søknaden.
               </p>
             </FadeIn>
             <FadeIn delay={100}>
               <div className="space-y-3 mb-6">
-                {["Gratis kobling til Enova-godkjente installatører", "Vi hjelper med søknadsdokumentasjonen", "Svar innen 1 time"].map((t) => (
+                {["Gratis kobling til Enova-godkjente installatører", "Vi hjelper med søknadsdokumentasjonen", "Vi videreformidler forespørselen til installatører i ditt område"].map((t) => (
                   <div key={t} className="flex items-center gap-3 text-stone-700">
                     <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
                     <span className="text-sm">{t}</span>
                   </div>
                 ))}
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-amber-400">★★★★★</span>
-                <span className="text-sm text-stone-500">4.8 av 5 — 150+ vurderinger</span>
               </div>
             </FadeIn>
           </div>
@@ -372,20 +410,26 @@ export default function EnovaPageTemplate() {
               <tbody className="divide-y divide-slate-100">
                 <tr className="hover:bg-blue-50/40 transition-colors">
                   <td className="px-5 py-4 font-medium text-stone-900">Luft-luft</td>
-                  <td className="px-5 py-4 text-emerald-600 font-semibold">Inntil 10 000 kr</td>
-                  <td className="px-5 py-4 text-stone-600">15 000–25 000 kr</td>
-                  <td className="px-5 py-4 text-stone-600">5 000–15 000 kr</td>
+                  <td className="px-5 py-4 text-stone-400 font-medium">Ingen støtte</td>
+                  <td className="px-5 py-4 text-stone-600">20 000–35 000 kr</td>
+                  <td className="px-5 py-4 text-stone-600">20 000–35 000 kr</td>
                 </tr>
                 <tr className="hover:bg-blue-50/40 transition-colors">
                   <td className="px-5 py-4 font-medium text-stone-900">Luft-vann</td>
+                  <td className="px-5 py-4 text-emerald-600 font-semibold">Inntil 20 000 kr</td>
+                  <td className="px-5 py-4 text-stone-600">100 000–150 000 kr</td>
+                  <td className="px-5 py-4 text-stone-600">80 000–130 000 kr</td>
+                </tr>
+                <tr className="hover:bg-blue-50/40 transition-colors">
+                  <td className="px-5 py-4 font-medium text-stone-900">Bergvarme</td>
                   <td className="px-5 py-4 text-emerald-600 font-semibold">Inntil 40 000 kr</td>
-                  <td className="px-5 py-4 text-stone-600">80 000–150 000 kr</td>
-                  <td className="px-5 py-4 text-stone-600">40 000–110 000 kr</td>
+                  <td className="px-5 py-4 text-stone-600">250 000–400 000 kr</td>
+                  <td className="px-5 py-4 text-stone-600">210 000–360 000 kr</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p className="text-xs text-stone-400 mt-3">Støttebeløp per april 2026. Installasjonskostnader er veiledende og varierer etter region.</p>
+          <p className="text-xs text-stone-400 mt-3">Støttebeløp per desember 2025 (kilde: novap.no). Installasjonskostnader er veiledende og varierer etter region. Sjekk gjeldende satser på <a href="https://enova.no" className="underline">enova.no</a>.</p>
         </FadeIn>
       </section>
 

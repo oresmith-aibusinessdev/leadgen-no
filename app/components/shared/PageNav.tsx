@@ -10,8 +10,8 @@ export default function PageNav() {
           Håndverksguiden
         </Link>
         <div className="flex items-center gap-4">
-          <Link href="/" className="text-sm text-stone-500 hover:text-stone-900 transition-colors hidden sm:block">
-            Alle sider
+          <Link href="/for-installatorer" className="text-sm text-stone-500 hover:text-stone-900 transition-colors hidden sm:block">
+            For installatører
           </Link>
           <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs active:scale-[0.98] transition-all">
             Få tilbud nå

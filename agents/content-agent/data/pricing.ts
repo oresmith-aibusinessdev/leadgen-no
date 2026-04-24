@@ -2,9 +2,9 @@ export const pricingData = {
   varmepumpe: {
     luft_luft: {
       min: 15000,
-      max: 28000,
-      avg: 20000,
-      enova_support: 10000,
+      max: 35000,
+      avg: 22000,
+      enova_support: 0,
       cities: {
         oslo: { avg: 22000, premium_pct: 10 },
         bergen: { avg: 21000, premium_pct: 5 },
@@ -13,10 +13,10 @@ export const pricingData = {
       },
     },
     luft_vann: {
-      min: 90000,
-      max: 170000,
-      avg: 120000,
-      enova_support: 40000,
+      min: 100000,
+      max: 200000,
+      avg: 130000,
+      enova_support: 20000,
       cities: {
         oslo: { avg: 130000, premium_pct: 10 },
         bergen: { avg: 125000, premium_pct: 5 },
@@ -26,15 +26,15 @@ export const pricingData = {
     },
   },
   takskifting: {
-    min: 45000,
-    max: 80000,
-    avg: 60000,
-    per_sqm: { min: 1700, max: 3500, avg: 2300 },
+    min: 150000,
+    max: 350000,
+    avg: 220000,
+    per_sqm: { min: 2000, max: 3500, avg: 2600 },
     cities: {
-      oslo: { avg: 65000, premium_pct: 10 },
-      bergen: { avg: 62000, premium_pct: 5 },
-      stavanger: { avg: 63000, premium_pct: 7 },
-      national: { avg: 60000, premium_pct: 0 },
+      oslo: { avg: 240000, premium_pct: 10 },
+      bergen: { avg: 230000, premium_pct: 5 },
+      stavanger: { avg: 235000, premium_pct: 7 },
+      national: { avg: 220000, premium_pct: 0 },
     },
   },
 }

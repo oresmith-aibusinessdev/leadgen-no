@@ -19,7 +19,7 @@ export default function PageFooter() {
               {cities.map((city) => (
                 <Link
                   key={city}
-                  href={`/preview/${citySlug(city, "varmepumpe")}`}
+                  href={`/${citySlug(city, "varmepumpe")}`}
                   className="text-sm text-stone-300 hover:text-white transition-colors hover:underline"
                 >
                   Varmepumpe {city}
@@ -34,7 +34,7 @@ export default function PageFooter() {
               {cities.map((city) => (
                 <Link
                   key={city}
-                  href={`/preview/${citySlug(city, "takskifting")}`}
+                  href={`/${citySlug(city, "takskifting")}`}
                   className="text-sm text-stone-300 hover:text-white transition-colors hover:underline"
                 >
                   Takskifting {city}
@@ -51,8 +51,8 @@ export default function PageFooter() {
             <p className="text-stone-500 text-xs mt-1">© 2026 · Sist oppdatert april 2026</p>
           </div>
           <div className="flex gap-6 text-sm text-stone-400">
-            <Link href="#" className="hover:text-white transition-colors">Om oss</Link>
-            <Link href="#" className="hover:text-white transition-colors">Personvern</Link>
+            <Link href="/for-installatorer" className="hover:text-white transition-colors">For installatører</Link>
+            <Link href="/personvern" className="hover:text-white transition-colors">Personvern</Link>
             <Link href="#" className="hover:text-white transition-colors">Kontakt</Link>
           </div>
         </div>

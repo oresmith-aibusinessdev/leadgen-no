@@ -57,7 +57,7 @@ STRENGE REGLER:
 8. Inkluder «Sist oppdatert: ${date}» nederst.
 9. IKKE nevn konkurrenter (LeadPortalen, Mittanbud, Flon osv.).
 10. IKKE finn opp håndverkernavn eller falske anmeldelser.
-11. Inkluder Enova-støtte-vinkel hvis tjenesten er varmepumpe.
+11. Inkluder Enova-støtte-vinkel hvis tjenesten er varmepumpe. Korrekte tall: luft-luft = 0 kr støtte, luft-vann = inntil 20 000 kr, bergvarme = inntil 40 000 kr. Søknad MÅ sendes FØR installasjon.
 
 UTSTRUKTUR (skriv i denne rekkefølgen):
 ---
@@ -179,13 +179,16 @@ SIDEKONFIGURASJON:
 - Primærnøkkelord: ${config.keyword}
 - Dato: ${date}
 
-ENOVA-FAKTA (bruk nøyaktig – ikke finn opp tall):
-- Luft-luft støtte: inntil 10 000 NOK
-- Luft-vann støtte: inntil 40 000 NOK
-- Søknad sendes ETTER installasjon via enova.no/minsoknad
+ENOVA-FAKTA (bruk nøyaktig – ikke finn opp tall, kilde: novap.no desember 2025):
+- Luft-luft støtte: 0 kr (ingen nasjonal Enova-støtte til luft-luft)
+- Luft-vann støtte: inntil 20 000 NOK
+- Bergvarme/væske-vann støtte: inntil 40 000 NOK
+- Varmepumpebereder: inntil 5 000 NOK
+- Maks total støtte per bolig 2025–2028: 100 000 NOK
+- KRITISK: Søknad MÅ sendes inn og godkjennes av Enova FØR installasjonen starter – ikke etter
 - Nødvendige dokumenter: faktura fra godkjent installatør + serienummer på pumpen
 - Behandlingstid: 4–6 uker
-- Installatøren MÅ være Enova-godkjent
+- Installatøren MÅ være Enova-godkjent (registrert i Enovas leverandørregister)
 - Støtten kan ikke kombineres med kommunale tilskudd i enkelte kommuner
 
 STRENGE REGLER:

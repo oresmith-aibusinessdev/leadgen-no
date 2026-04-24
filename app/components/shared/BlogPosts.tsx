@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge"
 type Post = { slug: string; category: string; title: string; excerpt: string; color: string; icon: string }
 
 const allPosts: Post[] = [
-  { slug: "enova-stotte-varmepumpe", category: "Enova", title: "Slik søker du Enova-støtte i 2026", excerpt: "Steg-for-steg guide til å søke om inntil 40 000 kr i statsstøtte til varmepumpe.", color: "bg-blue-50", icon: "🏛️" },
+  { slug: "enova-stotte-varmepumpe", category: "Enova", title: "Slik søker du Enova-støtte i 2026", excerpt: "Steg-for-steg guide til å søke om inntil 20 000 kr (luft-vann) eller 40 000 kr (bergvarme) i statsstøtte.", color: "bg-blue-50", icon: "🏛️" },
   { slug: "stromsregning-for-hoy-vinter", category: "Problemguide", title: "Strømregningen er for høy om vinteren", excerpt: "Høy strømregning vinterstid kan løses med riktig varmepumpe. Her er hva du bør vite.", color: "bg-emerald-50", icon: "🔧" },
   { slug: "luft-luft-vs-luft-vann-varmepumpe", category: "Sammenligning", title: "Luft-luft vs luft-vann varmepumpe", excerpt: "Vi sammenligner de to vanligste typene — pris, effektivitet og hvilken som passer best.", color: "bg-violet-50", icon: "⚖️" },
   { slug: "tak-lekker-etter-regn", category: "Problemguide", title: "Taket lekker etter regn — hva gjør du nå?", excerpt: "Rask guide til hva du bør sjekke og hvilke tiltak som stopper vanninntrenging.", color: "bg-amber-50", icon: "🏠" },
@@ -28,7 +28,7 @@ export default function BlogPosts({ currentSlug, service }: { currentSlug: strin
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {posts.map((post) => (
-          <Link key={post.slug} href={`/preview/${post.slug}`}>
+          <Link key={post.slug} href={`/${post.slug}`}>
             <Card className="overflow-hidden border-stone-200 bg-white hover:shadow-md hover:-translate-y-1 transition-all duration-300 cursor-pointer h-full">
               <div className={`${post.color} h-28 flex items-center justify-center`}>
                 <span className="text-4xl opacity-25">{post.icon}</span>
